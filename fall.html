@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>낙상 감지, 문예성</title>
+<meta name="description" content="혼자 사는 어르신의 낙상을 알리는 서비스. 꺼진 기기가 안전으로 보이던 문제를 고치고, 기다릴 시간을 실험으로 정한 과정.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<script>/* 선이 짜이기 전에 완성된 그림이 번쩍이지 않게 먼저 숨겨요. 문제가 생기면 4초 뒤 그대로 보여줘요 */
+if(window.WebGL2RenderingContext){var d=document.documentElement;d.classList.add('gl');setTimeout(function(){if(!window.__thread)d.classList.remove('gl')},4000)}</script>
+<link rel="stylesheet" href="vendor/pretendard/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/case.css"><link rel="stylesheet" href="css/fall.css">
+</head>
+<body>
+<a class="skip" href="#intro">본문으로 건너뛰기</a>
+<canvas id="thread" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="roll" href="index.html"><span data-t="문예성">문예성</span></a>
+  <nav aria-label="주요 메뉴"><a class="roll" href="index.html#work"><span data-t="작업">작업</span></a><a class="roll" href="#contact"><span data-t="연락">연락</span></a></nav>
+</header>
+<main id="top">
+  <section class="open device">
+    <h1 data-weave>낙상 감지</h1>
+    <img class="pic" data-lines="84" src="media/fall-heat.jpg" alt="서 있던 사람이 바닥에 넘어지는 과정을 열화상 카메라처럼 그린 그림">
+  </section>
+  <section class="intro" id="intro">
+    <p class="big flow">혼자 사는 어르신이 넘어지면 보호자와 사회복지사에게 바로 알려 주는 서비스예요. 다섯 명이 함께 만들었고, 저는 서버와 사회복지사용 웹을 맡았어요.</p>
+    <dl>
+      <div><dt>팀</dt><dd>5명, 백엔드 2명</dd></div>
+      <div><dt>맡은 일</dt><dd>서버, 사회복지사용 웹, 기기 단절 실험</dd></div>
+      <div><dt>서버</dt><dd>Java 21, Spring Boot 4.0, Spring Security, JPA, MariaDB</dd></div>
+      <div><dt>웹</dt><dd>React, TypeScript</dd></div>
+      <div><dt>논문</dt><dd>이벤트 기반 낙상감지 시스템에서 감지 파이프라인의 생존성 판정<br>ACK 2026 게재, 제1저자</dd></div>
+      <div><dt>보기</dt><dd><a class="out" href="https://github.com/cherrishbombti/Cherrycherry_BE">서버 코드</a> <a class="out" href="https://apps.apple.com/kr/app/id6819720639">팀이 출시한 앱</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="prob" id="silent">
+    <h2>꺼진 기기가 안전으로 보였어요</h2>
+    <div class="split">
+      <div class="body">
+        <p>기기는 사고가 났을 때 서버에 알려요. 그래서 기기가 꺼져도 서버에는 ‘사고 없음’과 똑같이 보였어요. 개발용 DB에는 27일 동안 신호가 없는데 ‘안전’으로 떠 있던 기기도 있었어요.</p>
+        <p>기기가 5초마다 보내는 신호를 서버가 직접 확인하게 했어요. 20초 넘게 소식이 없으면 오프라인으로 바꾸고 보호자와 기관에 알려요.</p>
+        <p>알림은 한 번만 가야 해요. 확인하는 순간 기기가 살아나거나 서버 두 대가 같이 확인할 수도 있어서, <code>UPDATE</code>의 조건으로 먼저 표시에 성공한 쪽만 보내게 했어요.</p>
+      </div>
+      <figure class="fig live">
+        <svg id="beat" viewBox="0 0 1000 190" aria-hidden="true"></svg>
+        <dl class="screens">
+          <div><dt>고치기 전 화면</dt><dd>안전</dd></div>
+          <div><dt>고친 후 화면</dt><dd id="now" class="off">오프라인</dd></div>
+        </dl>
+        <figcaption><span id="ago">기기가 꺼지고 20초가 넘으면 고친 화면만 바뀌어요.</span></figcaption>
+        <button id="power" type="button" hidden>기기 끄기</button>
+      </figure>
+    </div>
+  </section>
+
+  <section class="prob" id="wait">
+    <h2>몇 초를 기다려야 할까요</h2>
+    <div class="split">
+      <div class="body">
+        <p>짧게 기다리면 잠깐 끊긴 신호에도 알림이 가고, 길게 기다리면 늦게 알아요. 처음에는 기준마다 한 번씩만 재 보고, 20초면 잘못된 알림이 없다고 생각했어요.</p>
+        <p>논문 심사에서 근거가 부족하다는 의견을 받았어요. 신호의 40%가 사라지는 일부러 나쁜 조건을 두고 2만 번 계산한 뒤, 그중 30개 기록을 네 기준으로 실제 서버에 다시 보냈어요. 120번 중 118번이 계산과 같았고, 20초에서도 잘못된 알림이 14건 나왔어요.</p>
+        <p>그래도 20초로 정했어요. 10초로 줄이면 평균 8.6초 빨리 알지만, 진짜 고장이 앞선 잘못된 알림에 묻히는 경우가 2.4%에서 15.9%로 늘어요.</p>
+        <p class="cost">실제 기기가 아니라 시뮬레이터로 잰 결과예요. 무선 신호는 한꺼번에 몰려 끊기기도 해서, 실제 집에서는 더 확인해야 해요.</p>
+      </div>
+      <figure class="fig limit">
+        <div class="tabs" role="group" aria-label="기다리는 시간 고르기"><button type="button" data-t="5" aria-pressed="false">5초</button><button type="button" data-t="10" aria-pressed="false">10초</button><button type="button" data-t="20" aria-pressed="true">20초</button><button type="button" data-t="40" aria-pressed="false">40초</button></div>
+        <svg id="log" role="img" aria-label="신호 30번의 도착과 유실 기록. 기다리는 시간이 짧을수록 잘못된 알림이 늘어요"></svg><p class="legend"><span><i class="r"></i>도착</span><span><i class="m"></i>사라짐</span><span><i class="h"></i>기다림</span><span><i></i>잘못된 알림</span><span><i class="t"></i>진짜 알림</span></p>
+        <figcaption aria-live="polite">20초를 기다리면 잘못된 알림이 2번 가고, 진짜 꺼졌을 때 새 알림이 가요.</figcaption>
+        <dl class="nums">
+          <div><dt>잘못된 알림, 150초 평균</dt><dd id="n1">0.40건</dd></div>
+          <div><dt>진짜 고장이 묻힌 비율</dt><dd id="n2">2.4%</dd></div>
+          <div><dt>꺼진 뒤 알기까지, 평균</dt><dd id="n3">14.7초</dd></div>
+        </dl>
+        <p class="key">위 그림은 서버에 다시 보낸 기록 하나, 아래 숫자는 신호 40%가 사라지는 조건에서 2만 번 계산한 결과예요.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="prob" id="commit">
+    <h2>기록에 없는 알림이 갈 수 있었어요</h2>
+    <div class="split">
+      <div class="body">
+        <p>보호자가 푸시를 눌렀는데 앱에 아무 기록이 없으면 서비스를 믿기 어려워요. 저장이 중간에 취소되면 이런 일이 생길 수 있어요. 푸시는 한 번 보내면 되돌릴 수도 없고요.</p>
+        <p>그래서 저장이 완전히 끝난 뒤에만 푸시를 보내게 했어요. 저장이 취소되는 상황을 5번 만들어 비교하니, 바로 보낼 때는 없는 알림이 10건 나갔고 저장 뒤에 보낼 때는 0건이었어요.</p>
+        <p class="cost">대신 저장한 뒤에 푸시가 실패하면 다시 보내 주지는 않아요. 앱의 알림함에는 남아 있어요.</p>
+      </div>
+      <figure class="fig plans">
+        <div class="plan"><h3>바로 보낼 때</h3>
+          <dl><div class="ln"><dt>서버</dt><dd class="lane"><span class="ink" style="left:0%;width:36%">알림 저장 중</span><span class="fail" style="left:60%;width:40%">저장 취소</span></dd></div>
+          <div class="ln"><dt>푸시</dt><dd class="lane"><span class="bad" style="left:36%;width:64%">이미 보냄</span></dd></div></dl>
+          <p>기록은 사라졌는데 푸시는 남아요.</p></div>
+        <div class="plan"><h3>저장이 끝난 뒤 보낼 때</h3>
+          <dl><div class="ln"><dt>서버</dt><dd class="lane"><span class="ink" style="left:0%;width:36%">알림 저장 중</span><span class="fail" style="left:60%;width:40%">저장 취소</span></dd></div>
+          <div class="ln"><dt>푸시</dt><dd class="lane"><span class="wait" style="left:36%;width:24%">기다림</span><span class="fail" style="left:60%;width:40%">보내지 않음</span></dd></div></dl>
+          <p>저장이 취소되면 푸시도 나가지 않아요.</p></div>
+        <figcaption class="sr">왼쪽에서 오른쪽으로 시간이 흐르는 표</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="prob" id="more">
+    <h2>보이지 않는 곳도 챙겼어요</h2>
+    <dl class="more">
+      <div><dt>건강정보</dt><dd>병력과 복용약을 암호화해 저장하고, 누가 값을 바꾸면 알아챌 수 있게 했어요. <a class="out" href="https://github.com/cherrishbombti/Cherrycherry_BE/pull/53">코드</a></dd></div>
+      <div><dt>로그인</dt><dd>빼앗긴 로그인을 끊을 수 있게 리프레시 토큰을 넣고, 토큰은 해시로만 저장했어요. <a class="out" href="https://github.com/cherrishbombti/Cherrycherry_BE/pull/59">코드</a></dd></div>
+      <div><dt>테스트</dt><dd>큰 클래스를 나누기 전에 지금 동작을 먼저 고정했어요. 테스트가 19개에서 117개로 늘었어요. <a class="out" href="https://github.com/cherrishbombti/Cherrycherry_BE/pull/65">코드</a></dd></div>
+    </dl>
+  </section>
+  <footer id="contact"><p class="say flow">한마디 나눠요.</p><a class="mail" data-weave href="mailto:mondp0216@gmail.com">mondp0216@gmail.com</a></footer>
+</main>
+<script src="vendor/gsap.min.js"></script><script src="vendor/lenis.min.js"></script><script type="module" src="js/fall.js"></script>
+</body></html>

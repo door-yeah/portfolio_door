@@ -14,5 +14,6 @@ node serve.mjs
 
 - `index.html`: 첫 화면. 한 칸에 프로젝트 하나
 - `hanmadi.html`: 음악 일기 앱 한마디 소개
+- `fall.html`: 낙상 감지 서비스 소개
 - `js/thread.js`: 선 한 줄이 풀려 그림과 글자가 되는 WebGL 효과
 - `vendor/`: GSAP, Lenis, Pretendard
