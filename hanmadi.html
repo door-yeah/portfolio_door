@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>한마디, 문예성</title>
+<meta name="description" content="기분과 날씨에 맞는 노래를 하루 한 곡 골라 주는 음악 일기 앱 한마디. 추천 보정과 동시 요청 문제를 푼 과정.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<script>/* 선이 짜이기 전에 완성된 그림이 번쩍이지 않게 먼저 숨겨요. 문제가 생기면 4초 뒤 그대로 보여줘요 */
+if(window.WebGL2RenderingContext){var d=document.documentElement;d.classList.add('gl');setTimeout(function(){if(!window.__thread)d.classList.remove('gl')},4000)}</script>
+<link rel="stylesheet" href="vendor/pretendard/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/case.css">
+</head>
+<body>
+<a class="skip" href="#intro">본문으로 건너뛰기</a>
+<canvas id="thread" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="roll" href="index.html"><span data-t="문예성">문예성</span></a>
+  <nav aria-label="주요 메뉴"><a class="roll" href="index.html#work"><span data-t="작업">작업</span></a><a class="roll" href="#contact"><span data-t="연락">연락</span></a></nav>
+</header>
+<main id="top">
+  <section class="open">
+    <h1 data-weave>한마디</h1>
+    <img class="pic" data-lines="60" src="media/shelf-full.jpg" alt="한 달 동안 모은 일기장이 꽂힌 책장">
+  </section>
+  <section class="intro" id="intro">
+    <p class="big flow">기분과 날씨를 고르면 어울리는 노래를 하루 한 곡 골라 주는 음악 일기 앱이에요. 기획, 디자인, 앱, 서버를 혼자 만들었어요.</p>
+    <dl>
+      <div><dt>앱</dt><dd>Flutter</dd></div>
+      <div><dt>서버</dt><dd>Java 21, Spring Boot 4.1, Spring Security, JPA</dd></div>
+      <div><dt>데이터</dt><dd>MySQL 8, Flyway</dd></div>
+      <div><dt>검증</dt><dd>JUnit 5, GitHub Actions</dd></div>
+      <div><dt>상태</dt><dd>서버 배포, App Store 심사 중</dd></div>
+    </dl>
+  </section>
+  <section class="film">
+    <div class="phones">
+      <figure><video data-auto="phones" src="media/02_pick.mp4" poster="media/02_pick.jpg" muted loop playsinline preload="metadata" aria-label="기분과 날씨를 고르는 화면"></video><figcaption>기분과 날씨를 골라요</figcaption></figure>
+      <figure><video data-auto="phones" src="media/04_note.mp4" poster="media/04_note.jpg" muted loop playsinline preload="metadata" aria-label="받은 노래 아래에 한 줄을 적는 화면"></video><figcaption>받은 노래에 한 줄을 적어요</figcaption></figure>
+      <figure><video data-auto="phones" src="media/07_calendar.mp4" poster="media/07_calendar.jpg" muted loop playsinline preload="metadata" aria-label="달력과 책장에 일기가 모인 화면"></video><figcaption>한 달이 책장으로 모여요</figcaption></figure>
+    </div>
+    <button class="stop" type="button" data-for="phones">영상 멈춤</button>
+  </section>
+
+  <section class="prob" id="path">
+    <h2 data-weave>요청 하나가 지나가는 길</h2>
+    <p class="note">기분과 날씨는 추천할 때만 쓰고 서버에 저장하지 않아요. 곡과 감정값은 미리 모아 두어서, 외부 서비스가 멈춰도 추천은 돼요.</p>
+    <ol class="path">
+      <li><b>인증 필터</b><span>누가 보낸 요청인지 확인해요</span></li>
+      <li><b>컨트롤러</b><span>주소와 입력값을 확인해요</span></li>
+      <li><b>서비스</b><span>하루 한 번 같은 규칙을 지켜요</span></li>
+      <li><b>저장소</b><span>DB에서 읽고 써요</span></li>
+      <li><b>응답</b><span>성공도 실패도 같은 모양으로 돌려줘요</span></li>
+    </ol>
+  </section>
+
+  <section class="prob" id="calibrate">
+    <h2 data-weave>기쁜 날마다 같은 곡만 나왔어요</h2>
+    <div class="split">
+      <div class="body">
+        <p>한마디는 기분과 곡을 같은 좌표에 놓고, 가까운 곡을 골라요. 그런데 ‘기쁨’을 고르면 가장 밝은 몇 곡만 되풀이됐어요.</p>
+        <p>곡 371개를 재 보니 밝기가 0.25에서 0.71 사이에 몰려 있었어요. 기쁨의 목표는 0.90이라 닿는 곡이 하나도 없었던 거예요.</p>
+        <p>그래서 기분 좌표를 곡이 실제로 있는 구간 안으로 옮겼어요. 순서와 상대적인 거리는 그대로라 기분끼리의 구분은 남아요.</p>
+        <p class="cost">곡이 크게 늘면 구간을 다시 재야 해요. 기분 좌표도 제가 정한 시작값이라, 실제로 들어 보며 맞춰 갈 부분이에요.</p>
+      </div>
+      <figure class="fig">
+        <div class="tabs" role="group" aria-label="보정 전과 후"><button aria-pressed="true">보정 전</button><button aria-pressed="false">보정 후</button></div>
+        <div class="moods" role="group" aria-label="기분 고르기"></div>
+        <svg id="map" role="img" aria-label="곡 371개를 어두운 곡부터 밝은 곡까지 세운 그림. 보정 전에는 기쁨의 목표가 곡이 없는 곳에 있어 가장 밝은 끝의 곡만 켜지고, 보정 후에는 목표가 곡이 있는 구간 안으로 들어와요"></svg>
+        <figcaption></figcaption>
+        <p class="key">책 한 권이 한 곡, 모두 371곡이에요. 밝기만 놓고, 곡 사이 간격은 고르게 그렸어요.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="prob" id="lock">
+    <h2 data-weave>두 요청이 서로를 기다렸어요</h2>
+    <div class="split">
+      <div class="body">
+        <p>오늘의 곡은 하루에 한 번만 받을 수 있어요. 버튼을 빠르게 두 번 눌러도 같은 곡이 나와야 해요.</p>
+        <p>처음에는 그날의 행을 <code>INSERT IGNORE</code>로 만들고 잠갔어요. 행이 이미 있으면 두 요청이 모두 공유 잠금을 얻은 뒤, 상대가 풀기를 기다리다 데드락이 났어요.</p>
+        <p><code>ON DUPLICATE KEY UPDATE</code>로 바꿔 처음부터 배타 잠금을 잡게 했어요. 늦은 요청은 앞 요청이 끝나길 기다렸다가 같은 곡을 받아요. 동시에 요청하는 테스트로 두 경우를 모두 확인해요.</p>
+        <p class="cost">대신 같은 사람이 같은 날 보낸 요청은 한 줄로 서서 기다려요.</p>
+      </div>
+      <figure class="fig plans">
+        <div class="plan"><h3>고치기 전</h3>
+          <dl><div class="ln"><dt>요청 1</dt><dd class="lane"><span class="ink" style="left:0%;width:36%">함께 잡음</span><span class="wait" style="left:36%;width:40%">요청 2를 기다림</span><span class="art" style="left:76%;width:24%"><b class="sr">곡을 받음</b></span></dd></div>
+          <div class="ln"><dt>요청 2</dt><dd class="lane"><span class="ink" style="left:0%;width:36%">함께 잡음</span><span class="wait" style="left:36%;width:40%">요청 1을 기다림</span><span class="fail" style="left:76%;width:24%">실패</span></dd></div></dl>
+          <p>둘이 함께 잡고 서로를 기다리다 하나가 실패해요.</p></div>
+        <div class="plan"><h3>고친 후</h3>
+          <dl><div class="ln"><dt>요청 1</dt><dd class="lane"><span class="ink" style="left:0%;width:36%">곡을 적음</span><span class="art" style="left:36%;width:24%"><b class="sr">곡을 받음</b></span></dd></div>
+          <div class="ln"><dt>요청 2</dt><dd class="lane"><span class="wait" style="left:0%;width:36%">기다림</span><span class="ink" style="left:36%;width:40%">적힌 곡을 읽음</span><span class="art" style="left:76%;width:24%"><b class="sr">곡을 받음</b></span></dd></div></dl>
+          <p>한 번에 하나씩 잡아서 둘 다 같은 곡을 받아요.</p></div>
+        <figcaption class="sr">왼쪽에서 오른쪽으로 시간이 흐르는 표</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="promo">
+    <div class="lyric">
+      <h2 data-weave>25초로 보는 한마디</h2>
+      <ol aria-label="영상 장면 고르기">
+        <li><button type="button" data-at="3.4">오늘의 일기장을 펼치고</button></li>
+        <li><button type="button" data-at="5.7">기분과 날씨를 고르면</button></li>
+        <li><button type="button" data-at="9.7">어울리는 노래가 도착해요</button></li>
+        <li><button type="button" data-at="11.8">그날의 한마디를 적으면</button></li>
+        <li><button type="button" data-at="15.5">하루가 책 한 권이 돼요</button></li>
+        <li><button type="button" data-at="17.7">노래로 기억하는 나의 날들</button></li>
+      </ol>
+    </div>
+    <div class="screen">
+      <video controls playsinline preload="none" poster="media/promo.jpg" src="media/promo.mp4" aria-label="한마디 홍보영상, 25초, 음악 있음"></video>
+      <button class="play" type="button" hidden>소리와 함께 재생</button>
+    </div>
+  </section>
+  <footer id="contact"><p class="say flow">한마디 나눠요.</p><a class="mail" data-weave href="mailto:mondp0216@gmail.com">mondp0216@gmail.com</a></footer>
+</main>
+<script src="vendor/gsap.min.js"></script><script src="vendor/lenis.min.js"></script><script type="module" src="js/case.js"></script>
+</body></html>
