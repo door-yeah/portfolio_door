@@ -20,7 +20,8 @@ if(window.WebGL2RenderingContext){var d=document.documentElement;d.classList.add
 <main id="top">
   <section class="open">
     <h1 data-weave>한마디</h1>
-    <img class="pic" data-lines="60" src="media/shelf-full.jpg" alt="한 달 동안 모은 일기장이 꽂힌 책장">
+    <video id="diary" class="pic" data-lines="104" data-auto src="media/diary.mp4" poster="media/diary.jpg" muted loop playsinline preload="auto" aria-label="빨간 일기장이 펼쳐지고, 받은 노래 아래에 한 줄을 적으면, 그 노래 표지의 일기장으로 덮이는 앱 화면"></video>
+    <button class="pause" type="button" data-for="diary">영상 멈춤</button>
   </section>
   <section class="intro" id="intro">
     <p class="big flow">기분과 날씨를 고르면 어울리는 노래를 하루 한 곡 골라 주는 음악 일기 앱이에요. 기획, 디자인, 앱, 서버를 혼자 만들었어요.</p>

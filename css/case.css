@@ -1,5 +1,6 @@
 .open{height:100svh;position:relative}
-.open .pic{position:absolute;left:24vw;width:56vw;top:min(20svh,220px);height:auto;aspect-ratio:1600/604}
+.open .pic{position:absolute;left:42vw;width:min(46vw,76svh);top:11svh;height:auto;aspect-ratio:1430/1350}
+.open .pause{left:42vw;bottom:auto;top:calc(11svh + min(46vw,76svh)*.944 + 6px)}
 .intro{padding:18svh var(--g) 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
 .big{grid-column:1/11;font-size:clamp(28px,3.500vw,64px);line-height:1.34;letter-spacing:-.035em}
 .intro dl{grid-column:6/13;margin-top:12svh}
@@ -62,7 +63,7 @@ code{font:inherit;font-weight:600;overflow-wrap:anywhere}
 .play.on{opacity:0}.play.on:focus-visible{opacity:1}
 @media(hover:hover){.lyric button:hover{color:var(--ink)}.screen:hover .play.on{opacity:1}}
 @media (max-width:760px){
- .open .pic{left:12vw;width:76vw;top:26svh}.open h1{bottom:8svh}
+ .open .pic{--w:min(82vw,48svh);left:calc(50vw - var(--w)/2);width:var(--w);top:12svh;aspect-ratio:1430/1350}.open .pause{left:calc(50vw - min(82vw,48svh)/2);top:calc(12svh + min(82vw,48svh)*.944 + 4px);bottom:auto}.open h1{bottom:8svh}
  .intro,.phones,.split,.promo{display:block}.intro{padding-top:10svh}.big{font-size:7.600vw}
  .phones{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none}
  .phones figure{flex:0 0 64vw;margin-top:0!important;scroll-snap-align:start}.phones :is(video,canvas){border-radius:9vw}
