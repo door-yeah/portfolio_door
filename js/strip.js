@@ -1,7 +1,7 @@
 import { $, $$, gsap, reduce, onEnter } from './common.js';
 /* 화면에 들어오면 한 번 움직이고 멈춰요. 단추로 다시 볼 수 있어요. 움직임을 줄이면 완성된 그림만 보여요 */
 function once(fig, tl) {
-  const b = $('.again', fig); b.hidden = false; b.onclick = () => tl.restart(); tl.time(0); onEnter(fig, () => gsap.delayedCall(.4, () => tl.play()), .4); // 제목이 먼저 올라온 다음에
+  const b = $('.again', fig); b.hidden = false; b.onclick = () => tl.restart(); tl.time(0); fig.classList.add('on'); onEnter(fig, () => gsap.delayedCall(.4, () => tl.play()), .4); // 제목이 먼저 올라온 다음에
 }
 const grow = (tl, e, d, at, ease = 'none') => tl.fromTo(e, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: d, ease }, at);
 
