@@ -10,3 +10,14 @@ main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}.p{outline-o
 .c{position:absolute;background:#FAF7EE;display:none}html.m .c{display:block}html.m .c b{opacity:0}.c b{position:absolute;inset:0;display:block}
 .toast{position:absolute;right:6%;bottom:55%;background:#fff;color:#110A28;font-weight:600;padding:12px 18px;border-radius:12px;white-space:nowrap}
 @media(max-width:899px){.who{display:block;padding:18px 20px 12px}h1{font-size:25px}main{display:block}.p{min-height:0;padding:24px 20px 26px}.p h2{font-size:40px;margin-bottom:8px}.p .d{font-size:18px}.h{height:auto;min-height:372px}.h .t{width:52%}.h .ph{right:-3%;top:26px;width:min(45%,230px);border-radius:22px;border-width:6px}.p li{font-size:16px}.toast{right:20px;bottom:64%;font-size:15px;padding:8px 12px}.f{height:max(490px,92vw)}.heat{bottom:28%}}
+/* 큰 화면: 글자가 화면을 따라 커지고, 휴대폰은 칸 높이 안에 다 들어와요 */
+@media(min-width:900px){
+ .who{padding:22px var(--e)}.who h1{font-size:clamp(28px,1.95vw,46px)}.who p,.links{font-size:clamp(17px,1.15vw,26px)}
+ main{--e:clamp(40px,2.8vw,72px)}.who{--e:clamp(40px,2.8vw,72px)}.p{padding:var(--e)}
+ .p h2{font-size:clamp(60px,5.8vw,150px)}.p .d{font-size:clamp(20px,1.8vw,44px);line-height:1.45}
+ .p li,.p .more{font-size:clamp(17px,1.35vw,32px)}.p li{margin-top:.45em}.p .more{margin-top:1.1em}
+ .h .t{width:45%}.h .ph{top:50%;right:7%;translate:0 -50%;width:min(42%,calc((100svh - 190px)*.463))}
+ .toast{font-size:clamp(17px,1.2vw,28px)}
+ .heat{width:min(100%,82svh);left:50%;translate:-50% 0;-webkit-mask:none;mask:none}
+ .heat :is(img,video){-webkit-mask:linear-gradient(transparent,#000 22%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+}
