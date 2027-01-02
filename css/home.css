@@ -1,0 +1,12 @@
+/* 첫 화면: 프로젝트 두 개를 나란히. 움직임은 js/home.js */
+.links{display:flex;gap:24px}.links a,.more{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.links a{padding:10px 0}.links a:hover,.p:hover .more{text-decoration-thickness:2px}
+body{min-height:100svh;display:flex;flex-direction:column}
+.who{display:flex;justify-content:space-between;align-items:center;padding:22px 40px}h1{font-size:28px;line-height:1.35;letter-spacing:-.03em;font-weight:600}h1 span{font-weight:400}.who p{color:var(--muted)}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}.p{outline-offset:-10px!important;position:relative;overflow:hidden;min-height:660px;padding:40px;display:flex;flex-direction:column}
+.p h2{font-size:60px;line-height:1.1;letter-spacing:-.04em;font-weight:600;margin-bottom:14px}.p .d{font-size:20px;line-height:1.5;max-width:15em}.p ul{margin-top:auto;position:relative}.p li{margin-top:6px}.p .more{margin-top:18px;position:relative}
+.h{background:#F3E4D3;color:#2B1A15}.h .t{width:46%;display:flex;flex-direction:column;flex:1}.h .ph{position:absolute;right:6%;top:40px;width:44%;border-radius:34px;border:9px solid #1d1716;display:block}
+.f{background:#110A28;color:#fff}.heat{position:absolute!important;left:0;width:100%;bottom:19%;aspect-ratio:10/7;-webkit-mask:linear-gradient(transparent,#000 22%,#000 88%,transparent)}.f>*:not(.heat):not(.toast){position:relative}.f .d{max-width:21em}
+.ph{overflow:hidden;background:#FAF7EE}.sc{position:relative}.sc img{display:block;width:100%}.heat :is(img,video){position:absolute;inset:0;width:100%;height:100%;display:block}.heat video{display:none}html.m .heat video{display:block}html.m .toast{opacity:0}
+.c{position:absolute;background:#FAF7EE;display:none}html.m .c{display:block}html.m .c b{opacity:0}.c b{position:absolute;inset:0;display:block}
+.toast{position:absolute;right:6%;bottom:55%;background:#fff;color:#110A28;font-weight:600;padding:12px 18px;border-radius:12px;white-space:nowrap}
+@media(max-width:899px){.who{display:block;padding:18px 20px 12px}h1{font-size:25px}main{display:block}.p{min-height:0;padding:24px 20px 26px}.p h2{font-size:40px;margin-bottom:8px}.p .d{font-size:18px}.h{height:auto;min-height:372px}.h .t{width:52%}.h .ph{right:-3%;top:26px;width:min(45%,230px);border-radius:22px;border-width:6px}.p li{font-size:16px}.toast{right:20px;bottom:64%;font-size:15px;padding:8px 12px}.f{height:max(490px,92vw)}.heat{bottom:28%}}

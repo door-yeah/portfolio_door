@@ -6,35 +6,46 @@
 <meta name="description" content="기분과 날씨에 맞는 노래를 하루 한 곡 골라 주는 음악 일기 앱 한마디. 추천 보정과 동시 요청 문제를 푼 과정.">
 <link rel="canonical" href="https://door-yeah.github.io/portfolio_door/hanmadi.html">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
-<script>/* 선이 짜이기 전에 완성된 그림이 번쩍이지 않게 먼저 숨겨요. 문제가 생기면 4초 뒤 그대로 보여줘요 */
-if(window.WebGL2RenderingContext){var d=document.documentElement;d.classList.add('gl');setTimeout(function(){if(!window.__thread)d.classList.remove('gl')},4000)}</script>
-<link rel="stylesheet" href="vendor/pretendard/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/case.css">
+
+<link rel="stylesheet" href="vendor/pretendard/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="css/style.css">
+<script>/* 움직임을 줄이는 설정이 아니면 시작 모습으로 둬요. 코드를 못 불러오면 4초 뒤 완성된 모습을 보여줘요 */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('m');setTimeout(function(){if(!window.__ready)d.classList.remove('m')},4000)}</script><link rel="stylesheet" href="css/case.css">
 </head>
 <body>
 <a class="skip" href="#intro">본문으로 건너뛰기</a>
-<canvas id="thread" aria-hidden="true"></canvas>
 <header class="top">
-  <a class="roll" href="index.html"><span data-t="문예성">문예성</span></a>
-  <nav aria-label="주요 메뉴"><a class="roll" href="index.html#work"><span data-t="작업">작업</span></a><a class="roll" href="#contact"><span data-t="연락">연락</span></a></nav>
+  <a href="index.html">문예성</a>
+  <nav aria-label="주요 메뉴"><a href="index.html#work">작업</a><a href="#contact">연락</a></nav>
 </header>
 <main id="top">
-  <section class="open">
-    <h1 data-weave>한마디</h1>
-    <video id="diary" class="pic" data-lines="104" data-auto src="media/diary.mp4?v=102" poster="media/diary.jpg?v=102" muted loop playsinline preload="auto" aria-label="빨간 일기장이 펼쳐지고, 받은 노래 아래에 한 줄을 적으면, 그 노래 표지의 일기장으로 덮이는 앱 화면"></video>
-    <button class="pause" type="button" data-for="diary">영상 멈춤</button>
-  </section>
-  <section class="intro" id="intro">
-    <p class="big flow">기분과 날씨를 고르면 어울리는 노래를 하루 한 곡 골라 주는 음악 일기 앱이에요. 기획, 디자인, 앱, 서버를 혼자 만들었어요.</p>
+  <section class="head h" id="intro">
+    <div><h1 class="rise">한마디</h1><p class="big">기분과 날씨를 고르면 어울리는 노래를 하루 한 곡 골라 주는 음악 일기 앱이에요. 기획부터 배포까지 혼자 했으니, 어느 부분이든 만든 이유를 물어보셔도 돼요.</p></div>
     <dl>
       <div><dt>앱</dt><dd>Flutter</dd></div>
       <div><dt>서버</dt><dd>Java 21, Spring Boot 4.1, Spring Security, JPA</dd></div>
       <div><dt>데이터</dt><dd>MySQL 8, Flyway</dd></div>
       <div><dt>검증</dt><dd>JUnit 5, GitHub Actions</dd></div>
       <div><dt>출시</dt><dd>2026년 12월, 한국 App Store</dd></div>
-      <div><dt>보기</dt><dd><a class="out" href="https://apps.apple.com/kr/app/id6853377256">App Store에서 보기</a></dd></div>
+      <div><dt>보기</dt><dd><a class="out" href="https://apps.apple.com/kr/app/id6853377256">App Store에서 보기</a> <a class="out" href="https://github.com/twowordoneword/oneword_BE">서버 코드</a></dd></div>
     </dl>
   </section>
+    <section class="prob first" id="lock">
+    <h2 class="rise">빠르게 두 번 누르면 하나가 실패했어요</h2>
+    <figure class="strip" id="req" aria-label="고치기 전에는 두 요청이 서로를 기다리다 하나가 실패하고, 고친 후에는 차례대로 지나가 둘 다 같은 곡을 받는 시간표">
+      <div><p class="cap">고치기 전 <span>서로 기다리다 하나가 실패</span></p><div class="bar"><span class="k" style="width:36%">요청 1</span><span class="w" style="width:40%">2를 기다림</span><span class="a" style="width:24%"><b class="sr">곡을 받음</b></span></div><div class="bar"><span class="k" style="width:36%">요청 2</span><span class="w" style="width:40%">1을 기다림</span><span class="x" style="width:24%">실패</span></div></div>
+      <div><p class="cap">고친 후 <span>차례대로, 둘 다 같은 곡</span></p><div class="bar"><span class="k" style="width:36%">요청 1</span><span class="a" style="width:24%"><b class="sr">곡을 받음</b></span></div><div class="bar"><span class="w" style="width:36%">기다림</span><span class="k" style="width:40%">요청 2</span><span class="a" style="width:24%"><b class="sr">곡을 받음</b></span></div></div>
+      <button class="again" type="button" hidden>다시 보기</button>
+    </figure>
+    <div class="cols">
+        <p>오늘의 곡은 하루 한 번이라, 두 번 눌러도 같은 곡이 나와야 해요. 동시에 요청하는 테스트를 돌리니 하나가 실패했어요.</p>
+        <p>둘이 같은 행을 함께 잡고 서로 놓기를 기다리는 데드락이었어요. 처음부터 한 요청만 잡도록 <code>INSERT IGNORE</code>를 <code>ON DUPLICATE KEY UPDATE</code>로 바꿨어요.</p>
+        <p>이제 둘 다 같은 곡을 받아요. 그날 첫 요청일 때와 기록이 이미 있을 때를 모두 테스트로 확인해요.</p>
+        <p class="cost">대신 같은 사람이 같은 날 보낸 요청은 한 줄로 서서 기다려요.</p>
+    </div>
+  </section>
+
   <section class="film">
+    <div class="diary"><video id="diary" data-auto src="media/diary.mp4?v=102" poster="media/diary.jpg?v=102" muted loop playsinline preload="metadata" aria-label="빨간 일기장이 펼쳐지고, 받은 노래 아래에 한 줄을 적으면, 그 노래 표지의 일기장으로 덮이는 앱 화면"></video><button class="stop" type="button" data-for="diary">영상 멈춤</button></div>
     <div class="phones">
       <figure><video data-auto="phones" src="media/02_pick.mp4?v=102" poster="media/02_pick.jpg?v=102" muted loop playsinline preload="metadata" aria-label="기분과 날씨를 고르는 화면"></video><figcaption>기분과 날씨를 골라요</figcaption></figure>
       <figure><video data-auto="phones" src="media/04_note.mp4?v=102" poster="media/04_note.jpg?v=102" muted loop playsinline preload="metadata" aria-label="받은 노래 아래에 한 줄을 적는 화면"></video><figcaption>받은 노래에 한 줄을 적어요</figcaption></figure>
@@ -43,25 +54,13 @@ if(window.WebGL2RenderingContext){var d=document.documentElement;d.classList.add
     <button class="stop" type="button" data-for="phones">영상 멈춤</button>
   </section>
 
-  <section class="prob" id="path">
-    <h2 data-weave>요청 하나가 지나가는 길</h2>
-    <p class="note">기분과 날씨는 추천할 때만 쓰고 서버에 저장하지 않아요. 곡과 감정값은 미리 모아 두어서, 외부 서비스가 멈춰도 추천은 돼요.</p>
-    <ol class="path">
-      <li><b>인증 필터</b><span>누가 보낸 요청인지 확인해요</span></li>
-      <li><b>컨트롤러</b><span>주소와 입력값을 확인해요</span></li>
-      <li><b>서비스</b><span>하루 한 번 같은 규칙을 지켜요</span></li>
-      <li><b>저장소</b><span>DB에서 읽고 써요</span></li>
-      <li><b>응답</b><span>성공도 실패도 같은 모양으로 돌려줘요</span></li>
-    </ol>
-  </section>
-
   <section class="prob" id="calibrate">
-    <h2 data-weave>기쁜 날마다 같은 곡만 나왔어요</h2>
+    <h2 class="rise">기쁜 날마다 같은 곡만 나왔어요</h2>
     <div class="split">
       <div class="body">
         <p>한마디는 기분과 곡을 같은 좌표에 놓고, 가까운 곡을 골라요. 그런데 ‘기쁨’을 고르면 가장 밝은 몇 곡만 되풀이됐어요.</p>
-        <p>곡 371개를 재 보니 밝기가 0.25에서 0.71 사이에 몰려 있었어요. 기쁨의 목표는 0.90이라 닿는 곡이 하나도 없었던 거예요.</p>
-        <p>그래서 기분 좌표를 곡이 실제로 있는 구간 안으로 옮겼어요. 순서와 상대적인 거리는 그대로라 기분끼리의 구분은 남아요.</p>
+        <p>그래서 371곡의 밝기를 쟀어요. 모두 0.25에서 0.71 사이인데 기쁨의 목표는 0.90이었어요. 곡이 아니라 목표를 옮기기로 했어요.</p>
+        <p>기쁨의 목표가 0.66이 되어 곡이 있는 구간에 들어왔어요. 기분끼리의 순서는 그대로예요.</p>
         <p class="cost">곡이 크게 늘면 구간을 다시 재야 해요. 기분 좌표도 제가 정한 시작값이라, 실제로 들어 보며 맞춰 갈 부분이에요.</p>
       </div>
       <figure class="fig">
@@ -74,32 +73,24 @@ if(window.WebGL2RenderingContext){var d=document.documentElement;d.classList.add
     </div>
   </section>
 
-  <section class="prob" id="lock">
-    <h2 data-weave>두 요청이 서로를 기다렸어요</h2>
-    <div class="split">
-      <div class="body">
-        <p>오늘의 곡은 하루에 한 번만 받을 수 있어요. 버튼을 빠르게 두 번 눌러도 같은 곡이 나와야 해요.</p>
-        <p>처음에는 그날의 행을 <code>INSERT IGNORE</code>로 만들고 잠갔어요. 행이 이미 있으면 두 요청이 모두 공유 잠금을 얻은 뒤, 상대가 풀기를 기다리다 데드락이 났어요.</p>
-        <p><code>ON DUPLICATE KEY UPDATE</code>로 바꿔 처음부터 배타 잠금을 잡게 했어요. 늦은 요청은 앞 요청이 끝나길 기다렸다가 같은 곡을 받아요. 동시에 요청하는 테스트로 두 경우를 모두 확인해요.</p>
-        <p class="cost">대신 같은 사람이 같은 날 보낸 요청은 한 줄로 서서 기다려요.</p>
-      </div>
-      <figure class="fig plans">
-        <div class="plan"><h3>고치기 전</h3>
-          <dl><div class="ln"><dt>요청 1</dt><dd class="lane"><span class="ink" style="left:0%;width:36%">함께 잡음</span><span class="wait" style="left:36%;width:40%">요청 2를 기다림</span><span class="art" style="left:76%;width:24%"><b class="sr">곡을 받음</b></span></dd></div>
-          <div class="ln"><dt>요청 2</dt><dd class="lane"><span class="ink" style="left:0%;width:36%">함께 잡음</span><span class="wait" style="left:36%;width:40%">요청 1을 기다림</span><span class="fail" style="left:76%;width:24%">실패</span></dd></div></dl>
-          <p>둘이 함께 잡고 서로를 기다리다 하나가 실패해요.</p></div>
-        <div class="plan"><h3>고친 후</h3>
-          <dl><div class="ln"><dt>요청 1</dt><dd class="lane"><span class="ink" style="left:0%;width:36%">곡을 적음</span><span class="art" style="left:36%;width:24%"><b class="sr">곡을 받음</b></span></dd></div>
-          <div class="ln"><dt>요청 2</dt><dd class="lane"><span class="wait" style="left:0%;width:36%">기다림</span><span class="ink" style="left:36%;width:40%">적힌 곡을 읽음</span><span class="art" style="left:76%;width:24%"><b class="sr">곡을 받음</b></span></dd></div></dl>
-          <p>한 번에 하나씩 잡아서 둘 다 같은 곡을 받아요.</p></div>
-        <figcaption class="sr">왼쪽에서 오른쪽으로 시간이 흐르는 표</figcaption>
-      </figure>
-    </div>
+  <section class="prob" id="path">
+    <h2 class="rise">일기는 덜 남기고, 추천은 멈추지 않게</h2>
+    <p class="note">기분은 남에게 보이기 싫은 기록이고, 외부 음악 서비스는 언제든 멈출 수 있어요. 그래서 기분과 날씨는 서버에 저장하지 않고, 곡 정보는 미리 모아 두기로 했어요. 외부 서비스가 멈춰도 추천은 돼요. 대신 다른 기기에서는 기분과 날씨가 비어 보여요.</p>
+    <p class="lead2">요청 하나는 이 순서로 지나가요.</p>
+    <ol class="path">
+      <li><b>인증 필터</b><span>누가 보낸 요청인지 확인해요</span></li>
+      <li><b>컨트롤러</b><span>주소와 입력값을 확인해요</span></li>
+      <li><b>서비스</b><span>하루 한 번 같은 규칙을 지켜요</span></li>
+      <li><b>저장소</b><span>DB에서 읽고 써요</span></li>
+      <li><b>응답</b><span>성공도 실패도 같은 모양으로 돌려줘요</span></li>
+    </ol>
   </section>
+
+
 
   <section class="promo">
     <div class="lyric">
-      <h2 data-weave>25초로 보는 한마디</h2>
+      <h2>25초로 보는 한마디</h2>
       <ol aria-label="영상 장면 고르기">
         <li><button type="button" data-at="3.4">오늘의 일기장을 펼치고</button></li>
         <li><button type="button" data-at="5.7">기분과 날씨를 고르면</button></li>
@@ -114,7 +105,7 @@ if(window.WebGL2RenderingContext){var d=document.documentElement;d.classList.add
       <button class="play" type="button" hidden>소리와 함께 재생</button>
     </div>
   </section>
-  <footer id="contact"><p class="say flow">한마디 나눠요.</p><a class="mail" data-weave href="mailto:mondp0216@gmail.com">mondp0216@gmail.com</a></footer>
+  <footer id="contact"><p class="say">궁금한 점은 메일로 한마디 주세요.</p><a class="mail" href="mailto:mondp0216@gmail.com">mondp0216@gmail.com</a></footer>
 </main>
-<script src="vendor/gsap.min.js"></script><script src="vendor/lenis.min.js"></script><script type="module" src="js/case.js"></script>
+<script src="vendor/gsap.min.js"></script><script type="module" src="js/case.js"></script>
 </body></html>

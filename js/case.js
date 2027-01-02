@@ -1,4 +1,5 @@
-import { $, $$, gsap, reduce, start, weave, sweep, roam, bundleOf, onEnter, coverReel } from './thread.js';
+import { $, $$, gsap, reduce, onEnter, autoplay, rise } from './common.js';
+import { lanes } from './strip.js';
 const NS = 'http://www.w3.org/2000/svg';
 const el = (p, tag, at = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; p.append(e); return e; };
 const narrow = innerWidth <= 760;
@@ -41,17 +42,7 @@ function figure(svg, notes, paint) {
     b.onclick = () => { cur = m; f.touch(); $$('button', box).forEach(o => o.setAttribute('aria-pressed', o === b)); gsap.to(st, { v: m[1], c: m[2], duration: reduce ? 0 : .7, ease: 'power3.out', overwrite: true, onUpdate: () => paint(at), onComplete: () => paint(at) }); }; });
 }
 
-/* 2. 데드락 시간표: 화면에 들어오면 시간이 흐르듯 왼쪽부터 드러나요. 글자는 HTML이라 움직임이 없어도 다 읽혀요 */
-{
-  const plans = $$('.plan');
-  if (!reduce && plans.length) {
-    const hide = 'inset(0 100% 0 0)', show = 'inset(0 0% 0 0)', bars = plans.map(p => $$('.lane', p));
-    gsap.set(bars.flat(), { clipPath: hide });
-    onEnter(plans[0], () => { const tl = gsap.timeline(); bars.forEach((b, n) => tl.to(b, { clipPath: show, duration: 2.4, ease: 'none' }, n * 2.7)); }, .6);
-  }
-}
-
-/* 3. 요청이 지나가는 길: 점이 지날 때 글자가 굵어져요 */
+/* 2. 요청이 지나가는 길: 점이 지날 때 글자가 굵어져요 */
 let tickPath = () => {};
 {
   const ol = $('.path'), li = $$('li', ol);
@@ -74,17 +65,8 @@ for (const v of $$('.phones video')) {
   const f = () => { live = true; draw(v, v.videoWidth, v.videoHeight); v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f);
 }
 
-let last = 0;
-let pic, name, mail; const ease = gsap.parseEase('power2.inOut');
-await start(({ time, y, idle }) => { if (idle && pic) roam([mail]); if (pic) pic.fold = name.fold = ease(Math.min(1, Math.max(0, (y / innerHeight - .22) / .5))); const dt = Math.min(.05, time - last); last = time; tickPath(dt); });
-name = bundleOf($('h1')); const covers = coverReel('media/covers.jpg', 8);
-if (reduce) { name.art = covers; name.tint = 1; }
-if (!reduce) {
-  mail = bundleOf($('.mail')); pic = bundleOf($('.open .pic')); $$('[data-weave]').forEach(e => { bundleOf(e).art = pic; });
-  name.art = covers; gsap.to(name, { tint: 1, duration: 1.2, delay: 1.7, ease: 'power2.inOut' }); weave(name, .1); $$('h2[data-weave]').forEach(h => onEnter(h, () => { weave(bundleOf(h)); sweep(bundleOf(h), 1.2); }, .5));
-  gsap.timeline().to(pic, { draw: 1, duration: .8, ease: 'power3.inOut' }).to(pic, { open: 1, duration: 1.5, ease: 'expo.out' }, .5).to(pic, { color: 1, duration: 1, ease: 'power2.inOut' }, 1.5);
-  onEnter($('.mail'), () => weave(mail), .3);
-}
+rise(); lanes($('#req'));
+autoplay(); if (!reduce) { let last = 0; gsap.ticker.add(t => { tickPath(Math.min(.05, t - last)); last = t; }); }
 const promo = $('.promo video'); promo.volume = .5;
 // 사파리가 재생 전 영상을 어둡게 덮어서 기본 조작판 대신 단추 하나로. 자막은 가사처럼 따라가요
 {

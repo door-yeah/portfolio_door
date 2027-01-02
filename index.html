@@ -6,30 +6,21 @@
 <meta name="description" content="백엔드 개발자 문예성의 포트폴리오. 혼자 만든 음악 일기 앱 한마디와 팀에서 서버를 맡은 낙상 감지 서비스">
 <link rel="canonical" href="https://door-yeah.github.io/portfolio_door/">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
-<script>/* 선이 짜이기 전에 완성된 그림이 번쩍이지 않게 먼저 숨겨요. 문제가 생기면 4초 뒤 그대로 보여줘요 */
-if(window.WebGL2RenderingContext){var d=document.documentElement;d.classList.add('gl');setTimeout(function(){if(!window.__thread)d.classList.remove('gl')},4000)}</script>
-<link rel="stylesheet" href="vendor/pretendard/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/pretendard/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/home.css">
+<script>/* 움직임을 줄이는 설정이 아니면 시작 모습으로 둬요. 코드를 못 불러오면 4초 뒤 완성된 모습을 보여줘요 */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('m');setTimeout(function(){if(!window.__ready)d.classList.remove('m')},4000)}</script>
 </head>
 <body>
 <a class="skip" href="#work">작업으로 건너뛰기</a>
-<canvas id="thread" aria-hidden="true"></canvas>
-<header class="top">
-  <a class="roll" href="#top"><span data-t="문예성">문예성</span></a>
-  <nav aria-label="주요 메뉴"><a class="roll" href="#work"><span data-t="작업">작업</span></a><a class="roll" href="#contact"><span data-t="연락">연락</span></a></nav>
-</header>
-<main id="top">
-  <section class="hero"><div class="stage">
-    <video id="book" class="pic" data-lines="118" data-auto src="media/book.mp4?v=101" poster="media/book.jpg?v=101" muted loop playsinline preload="auto" aria-label="한마디 앱에서 천 표지 일기장을 넘기는 화면"></video>
-    <h1 data-weave>문예성</h1>
-    <p class="lead">백엔드 개발자예요.<br>혼자 만든 앱과 팀에서 만든 서버를 소개해요.</p>
-    <button class="pause" type="button" data-for="book">영상 멈춤</button>
-  </div></section>
-  <section class="work" id="work" aria-label="작업" data-manual>
-    <!-- 한 칸에 프로젝트 하나. 새 프로젝트는 아래 a.row 한 줄을 복사해서 주소, 제목, 설명, 맡은 일, 그림을 바꿔요. data-songs는 한마디에만 써요 -->
-    <a class="row" href="hanmadi.html"><div class="txt"><h2>한마디</h2><p>기분과 날씨에 맞는 노래를 하루 한 곡 골라 주는 음악 일기 앱</p><p>기획, 디자인, 앱, 서버</p></div><div class="pic" data-songs="sea orange snow cloud rain"><img src="media/song-forest.jpg" alt="하루에 한 곡씩 받은 노래의 앨범 그림"></div></a>
-    <a class="row" href="fall.html"><div class="txt"><h2>낙상 감지</h2><p>넘어지면 바로 알리고, 기기가 꺼져도 알아채는 서비스</p><p>서버, 사회복지사용 웹, 논문</p><p>산학협력프로젝트 경진대회 우수상</p></div><div class="pic"><img src="media/fall-heat.jpg" alt="서 있던 사람이 바닥에 넘어지는 과정을 열화상 카메라처럼 그린 그림"></div></a>
-  </section>
-  <footer id="contact"><p class="say flow">한마디 나눠요.</p><a class="mail" data-weave href="mailto:mondp0216@gmail.com">mondp0216@gmail.com</a></footer>
+<header class="who"><div><h1>백엔드 개발자 문예성 <span>혼자 만든 앱을 App Store에 냈어요</span></h1><p>Java, Spring Boot, JPA, MySQL</p></div>
+<nav class="links" aria-label="코드와 연락"><a href="https://github.com/door-yeah">GitHub</a><a href="mailto:mondp0216@gmail.com">mondp0216@gmail.com</a></nav></header>
+<main id="work">
+  <a class="p h" href="hanmadi.html"><div class="ph" role="img" aria-label="한마디 앱의 달력에 일기가 한 권씩 모이는 화면"><div class="sc"><img src="media/calendar.jpg" alt=""><i class="c" style="left:31.974%;top:22.700%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 35.841% 24.225%/926.83% auto"></b></i><i class="c" style="left:82.632%;top:22.700%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 92.625% 24.225%/926.83% auto"></b></i><i class="c" style="left:19.211%;top:29.358%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 21.534% 31.331%/926.83% auto"></b></i><i class="c" style="left:31.974%;top:29.358%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 35.841% 31.331%/926.83% auto"></b></i><i class="c" style="left:57.237%;top:29.358%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 64.159% 31.331%/926.83% auto"></b></i><i class="c" style="left:69.868%;top:29.358%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 78.319% 31.331%/926.83% auto"></b></i><i class="c" style="left:82.500%;top:29.358%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 92.478% 31.331%/926.83% auto"></b></i><i class="c" style="left:19.211%;top:36.077%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 21.534% 38.501%/926.83% auto"></b></i><i class="c" style="left:31.974%;top:36.077%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 35.841% 38.501%/926.83% auto"></b></i><i class="c" style="left:57.237%;top:36.077%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 64.159% 38.501%/926.83% auto"></b></i><i class="c" style="left:69.868%;top:36.077%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 78.319% 38.501%/926.83% auto"></b></i><i class="c" style="left:82.500%;top:36.077%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 92.478% 38.501%/926.83% auto"></b></i><i class="c" style="left:6.579%;top:42.797%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 7.375% 45.672%/926.83% auto"></b></i><i class="c" style="left:31.974%;top:42.797%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 35.841% 45.672%/926.83% auto"></b></i><i class="c" style="left:44.605%;top:42.797%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 50.000% 45.672%/926.83% auto"></b></i><i class="c" style="left:57.237%;top:42.797%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 64.159% 45.672%/926.83% auto"></b></i><i class="c" style="left:82.500%;top:42.797%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 92.478% 45.672%/926.83% auto"></b></i><i class="c" style="left:6.579%;top:49.516%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 7.375% 52.842%/926.83% auto"></b></i><i class="c" style="left:19.211%;top:49.516%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 21.534% 52.842%/926.83% auto"></b></i><i class="c" style="left:31.974%;top:49.516%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 35.841% 52.842%/926.83% auto"></b></i><i class="c" style="left:44.605%;top:49.516%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 50.000% 52.842%/926.83% auto"></b></i><i class="c" style="left:57.237%;top:49.516%;width:10.789%;height:6.295%"><b style="background:url(media/calendar.jpg) 64.159% 52.842%/926.83% auto"></b></i><i class="c s" style="left:4%;top:65.981%;width:92%;height:15.133%"></i><i class="c n" style="left:10%;top:82.324%;width:80%;height:5.811%"></i></div></div>
+    <div class="t"><h2 class="rise">한마디</h2><p class="d">기분과 날씨로 노래를 골라 주는 음악 일기 앱</p>
+    <ul><li>기획부터 배포까지 혼자</li><li>동시에 눌러도 같은 곡을 받게 고침</li><li>2026년 12월 App Store 출시</li></ul><span class="more">한마디 자세히</span></div></a>
+  <a class="p f" href="fall.html"><div class="heat"><img src="media/fall-heat.jpg" alt="서 있던 사람이 넘어지는 과정을 열화상처럼 그린 그림"><video src="media/fall-motion.mp4" poster="media/fall-motion.jpg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><span class="toast">보호자에게 알림을 보냈어요</span></div>
+    <h2 class="rise">낙상 감지</h2><p class="d">넘어지면 바로 알리고, 기기가 꺼져도 알아채는 서비스</p>
+    <ul><li>5명 중 서버와 사회복지사용 웹 담당</li><li>경진대회 팀 우수상, ACK 2026 논문 제1저자</li></ul><span class="more">낙상 감지 자세히</span></a>
 </main>
-<script src="vendor/gsap.min.js"></script><script src="vendor/lenis.min.js"></script><script type="module" src="js/home.js"></script>
+<script src="vendor/gsap.min.js"></script><script type="module" src="js/home.js"></script>
 </body></html>
